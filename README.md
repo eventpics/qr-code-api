@@ -27,12 +27,19 @@ The picture is computed from the URL, so the URL itself is the QR code: put it i
 | `eyes`, `eyesInner` | `square`, `dot`, `extra-rounded`, `rounded`, `dots` | `extra-rounded` |
 | `fg` | hex such as `1a3c6e` or a basic colour name | black, red for the heart |
 | `bg` | hex, colour name or `transparent` | white |
-| `ecl` | `L`, `M`, `Q`, `H` (the heart always uses `H`) | `Q` |
+| `ecl` | `L`, `M`, `Q`, `H` (the heart always uses `H`) | `Q`, `H` with a logo |
 | `size` | 100 to 3000 pixels | 1024 for PNG, 512 for SVG |
 | `margin` | empty border in modules, 0 to 20 | 4 (at least 2 for the heart) |
+| `logo` | link to a PNG, JPEG, GIF or SVG (up to 1 MB) for the centre of the code; not for the heart | none |
 | `download` | `1` sends the picture as a file | |
 
-URL-encode `data` when the link has its own `?`, `&`, `#` or `+`. Values the API cannot use are corrected instead of rejected, and the `x-ep-qr-notes` response header says what was changed. Machine readable description: [openapi.json](https://event.pics/openapi.json).
+URL-encode `data` (and `logo`) when the link has its own `?`, `&`, `#` or `+`. Values the API cannot use are corrected instead of rejected, and the `x-ep-qr-notes` response header says what was changed. Machine readable description: [openapi.json](https://event.pics/openapi.json).
+
+A logo is fetched once, embedded in the picture and placed so the code stays within its error correction budget. If it cannot be loaded you still get the code, without the logo, and `x-ep-qr-notes` says why. Codes with a logo are cached for a day instead of a year. Example:
+
+```
+https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics&logo=https%3A%2F%2Fevent.pics%2Ffavicon.png
+```
 
 Examples: [`examples/curl.sh`](examples/curl.sh), [`examples/embed.html`](examples/embed.html).
 
@@ -55,7 +62,6 @@ Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v
 
 - **No short links and no redirects.** The code contains exactly what you put into `data`, so it keeps working even without EventPics.
 - **No scan tracking.** Nobody is counted when the code is scanned.
-- **No logo inside the code.** The [QR code generator](https://event.pics/en/qr-code-generator.html) adds logos in your browser.
 
 ## Privacy and limits
 
