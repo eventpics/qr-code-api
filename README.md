@@ -44,12 +44,12 @@ https://mcp.event.pics/qr
 
 Streamable HTTP, no authentication. One tool, `create_qr_code`, with the same options as the image API. It answers with permanent links to the PNG and the SVG, a download link and a small preview image. In ChatGPT and Claude the code appears right in the chat with buttons for the download, the PNG and the SVG (an MCP Apps view).
 
-- **Claude** (claude.ai and the desktop app): add a custom connector with the address above.
+- **Claude** (claude.ai and the desktop app): [add it from the Claude connector directory](https://claude.ai/directory/connectors/eventpics-qr-codes) with one click, or add a custom connector with the address above.
 - **Claude Code:** `claude mcp add --transport http eventpics-qr https://mcp.event.pics/qr`
 - **ChatGPT:** in developer mode, create a connector with the address and choose no authentication.
 - **Cursor, VS Code and other clients** that read `mcp.json`: see [`examples/mcp.json`](examples/mcp.json).
 
-Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=pics.event/qr) as `pics.event/qr` ([`server.json`](server.json)), on [Glama](https://glama.ai/mcp/connectors/pics.event/qr) and on [mcp.so](https://mcp.so/servers/eventpics-qr-codes).
+Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=pics.event/qr) as `pics.event/qr` ([`server.json`](server.json)), in the [Claude connector directory](https://claude.ai/directory/connectors/eventpics-qr-codes), on [Glama](https://glama.ai/mcp/connectors/pics.event/qr), on [mcp.so](https://mcp.so/servers/eventpics-qr-codes) and on [mcpservers.org](https://mcpservers.org/servers/event-pics-qr).
 
 ## What it does not do
 
