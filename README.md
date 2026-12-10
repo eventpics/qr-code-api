@@ -1,10 +1,11 @@
 # EventPics QR Code API and MCP server
 
-Turn a link or a text into a QR code picture with nothing but a URL, or let an AI assistant such as Claude or ChatGPT do it for you. No key, no sign-up, PNG and SVG, including a heart shaped QR code.
+Turn a link or a text into a QR code picture with nothing but a URL, or let an AI assistant such as Claude or ChatGPT do it for you. No key, no sign-up, PNG and SVG, including a heart shaped and a round QR code.
 
 <p>
   <img src="https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics%2Fqr&size=240" width="160" height="160" alt="Standard QR code">
   <img src="https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics%2Fqr&design=heart&size=240" width="160" height="160" alt="Heart shaped QR code">
+  <img src="https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics%2Fqr&design=circle&fg=d6246e&size=240" width="160" height="160" alt="Round QR code">
   <img src="https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics%2Fqr&fg=1a3c6e&dots=classy-rounded&eyes=dot&size=240" width="160" height="160" alt="QR code with custom colour and shapes">
 </p>
 
@@ -15,6 +16,7 @@ Full documentation: [event.pics/qr](https://event.pics/qr)
 ```
 https://event.pics/qr.png?data=https://example.com
 https://event.pics/qr.svg?data=https://example.com&design=heart
+https://event.pics/qr.png?data=https://example.com&design=circle
 ```
 
 The picture is computed from the URL, so the URL itself is the QR code: put it in an `<img>` tag, a document or a print file and it keeps working. `data` is the only parameter you need.
@@ -22,16 +24,19 @@ The picture is computed from the URL, so the URL itself is the QR code: put it i
 | Parameter | Values | Default |
 |---|---|---|
 | `data` | the link or text, up to 1200 characters | |
-| `design` | `standard`, `heart` | `standard` |
+| `design` | `standard`, `heart`, `circle` | `standard` |
+| `ring` | `1`, `0`: circle design only, `0` leaves out the thin ring | `1` |
 | `dots` | `square`, `dots`, `rounded`, `extra-rounded`, `classy`, `classy-rounded` | `rounded` |
 | `eyes`, `eyesInner` | `square`, `dot`, `extra-rounded`, `rounded`, `dots` | `extra-rounded` |
 | `fg` | hex such as `1a3c6e` or a basic colour name | black, red for the heart |
 | `bg` | hex, colour name or `transparent` | white |
 | `ecl` | `L`, `M`, `Q`, `H` (the heart always uses `H`) | `Q`, `H` with a logo |
 | `size` | 100 to 3000 pixels | 1024 for PNG, 512 for SVG |
-| `margin` | empty border in modules, 0 to 20 | 4 (at least 2 for the heart) |
+| `margin` | empty border in modules, 0 to 20 | 2 (heart and circle never go below 2) |
 | `logo` | link to a PNG, JPEG, GIF or SVG (up to 1 MB) for the centre of the code; not for the heart | none |
 | `download` | `1` sends the picture as a file | |
+
+`heart` is a real QR code shaped like a heart (always error correction `H`, no logo). `circle` puts the square code in a disc of decorative modules closed by a thin ring; it can carry a logo. The default border of 2 modules is read reliably by phone cameras; the QR specification recommends 4, so use `margin=4` if a scanner or print shop insists.
 
 URL-encode `data` (and `logo`) when the link has its own `?`, `&`, `#` or `+`. Values the API cannot use are corrected instead of rejected, and the `x-ep-qr-notes` response header says what was changed. Machine readable description: [openapi.json](https://event.pics/openapi.json).
 
@@ -42,6 +47,8 @@ https://event.pics/qr.png?data=https%3A%2F%2Fevent.pics&logo=https%3A%2F%2Fevent
 ```
 
 Examples: [`examples/curl.sh`](examples/curl.sh), [`examples/embed.html`](examples/embed.html).
+
+No code needed to try it: the [QR code generator](https://event.pics/en/qr-code-generator.html#apiLinkBox) sets every option with buttons and shows the matching image link. It also reads the same parameters from its own address, so [`/en/qr-code-generator.html?data=https://example.com&design=circle`](https://event.pics/en/qr-code-generator.html?data=https://example.com&design=circle) opens it with those settings, ready to adjust.
 
 ## The MCP server
 
@@ -71,7 +78,7 @@ Because the content is part of the link, confidential data such as Wi-Fi passwor
 
 ## Related
 
-- [QR code generator](https://event.pics/en/qr-code-generator.html) with preview, logo and print templates
+- [QR code generator](https://event.pics/en/qr-code-generator.html) with preview, logo, print templates and the matching image link (also in German, Spanish, French, Italian and Portuguese)
 - [EventPics upload API](https://github.com/eventpics/api) for photo booths and photographers (a different API, with a key)
 - [EventPics](https://event.pics), the photo sharing app for weddings and parties
 
