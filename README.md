@@ -70,6 +70,13 @@ Listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v
 - **No short links and no redirects.** The code contains exactly what you put into `data`, so it keeps working even without EventPics.
 - **No scan tracking.** Nobody is counted when the code is scanned.
 
+## Can I rely on it long term?
+
+- **A finished code never depends on us.** A downloaded or printed QR code contains your link directly, with no redirect through EventPics. Phones read it without contacting this service, so it keeps working whatever happens to the API.
+- **Only live image links use the API.** An `<img>` pointing to `event.pics/qr.png` is drawn when it is shown. For print, packaging or anything critical, download the picture once and keep the file. Pictures never change, so you may cache them for good.
+- **No server of ours that could fail.** The API runs entirely on Cloudflare's network in over 300 cities, without an origin server or a database. Each request is answered by a nearby data centre, the network routes around one that is down, and pictures drawn before come straight from the cache.
+- **Permanent addresses.** No version in the path, and the URL pattern will not be versioned away. The same renderer draws the codes in the EventPics QR code generator and print templates.
+
 ## Privacy and limits
 
 Query strings are not logged. Finished pictures are kept in the CDN cache so the same request is answered faster. Pictures that have to be drawn fresh are limited per minute and IP address; cached pictures are unlimited. Details: [privacy policy, section 10.6](https://event.pics/en/privacy.html).
