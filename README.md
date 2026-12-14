@@ -11,6 +11,10 @@ Turn a link or a text into a QR code picture with nothing but a URL, or let an A
 
 Full documentation: [event.pics/qr](https://event.pics/qr)
 
+The image API in 80 seconds (video):
+
+<a href="https://youtu.be/B6hvuPt8SYU"><img src="https://i.ytimg.com/vi/B6hvuPt8SYU/mqdefault.jpg" width="320" height="180" alt="Video: Free QR Code API, PNG or SVG from one URL, no API key"></a>
+
 ## The image API
 
 ```
